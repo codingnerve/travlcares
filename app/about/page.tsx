@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { FinalCta } from "@/components/home/FinalCta";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
-import { Placeholder } from "@/components/ui/Placeholder";
+import { PhoneLink } from "@/components/ui/CallButton";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { brand, business, images } from "@/config/site";
 import { pageMetadata } from "@/lib/seo";
@@ -65,12 +65,7 @@ export default function AboutPage() {
               Nothing is booked through this website, and viewing a route does
               not reserve a seat or a vehicle.
             </p>
-            <h2>What we are still confirming</h2>
-            <p>
-              The details below are being finalized by the business and will be
-              published here once verified. We would rather say nothing than
-              say something that is not accurate.
-            </p>
+            <h2>Business information</h2>
             <dl className="not-prose mt-2 divide-y divide-line border-y border-line text-base">
               {[
                 ["Legal business name", business.legalName],
@@ -78,14 +73,20 @@ export default function AboutPage() {
                 ["States where registered", business.licensedStates],
                 ["Office location", business.address],
                 ["Business hours", business.hours],
-              ].map(([label, value]) => (
-                <div key={label} className="grid gap-1 py-4 sm:grid-cols-3">
-                  <dt className="font-semibold text-navy-900">{label}</dt>
-                  <dd className="sm:col-span-2">
-                    {value ?? <Placeholder>To be provided</Placeholder>}
-                  </dd>
-                </div>
-              ))}
+              ]
+                .filter(([, value]) => value)
+                .map(([label, value]) => (
+                  <div key={label} className="grid gap-1 py-4 sm:grid-cols-3">
+                    <dt className="font-semibold text-navy-900">{label}</dt>
+                    <dd className="sm:col-span-2">{value}</dd>
+                  </div>
+                ))}
+              <div className="grid gap-1 py-4 sm:grid-cols-3">
+                <dt className="font-semibold text-navy-900">Phone</dt>
+                <dd className="sm:col-span-2">
+                  <PhoneLink location="about-details" />
+                </dd>
+              </div>
             </dl>
           </div>
 

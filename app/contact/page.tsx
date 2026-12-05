@@ -2,7 +2,6 @@ import Image from "next/image";
 import { Clock, MapPin, Phone } from "lucide-react";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { CallButton } from "@/components/ui/CallButton";
-import { Placeholder } from "@/components/ui/Placeholder";
 import { business, phone } from "@/config/site";
 import { AirlineNotice } from "@/components/travel/AirlineNotice";
 import { travelFaqs } from "@/content/travel-faqs";
@@ -121,24 +120,24 @@ export default function ContactPage() {
                   </dd>
                 </div>
               </div>
-              <div className="flex gap-4 py-6">
-                <Clock className="mt-1 size-5 shrink-0 text-brand-600" aria-hidden="true" />
-                <div>
-                  <dt className="font-display font-bold text-navy-900">Hours</dt>
-                  <dd className="mt-1">
-                    {business.hours ?? <Placeholder>Business hours to be confirmed</Placeholder>}
-                  </dd>
+              {business.hours && (
+                <div className="flex gap-4 py-6">
+                  <Clock className="mt-1 size-5 shrink-0 text-brand-600" aria-hidden="true" />
+                  <div>
+                    <dt className="font-display font-bold text-navy-900">Hours</dt>
+                    <dd className="mt-1">{business.hours}</dd>
+                  </div>
                 </div>
-              </div>
-              <div className="flex gap-4 py-6">
-                <MapPin className="mt-1 size-5 shrink-0 text-brand-600" aria-hidden="true" />
-                <div>
-                  <dt className="font-display font-bold text-navy-900">Office</dt>
-                  <dd className="mt-1">
-                    {business.address ?? <Placeholder>Address to be confirmed</Placeholder>}
-                  </dd>
+              )}
+              {business.address && (
+                <div className="flex gap-4 py-6">
+                  <MapPin className="mt-1 size-5 shrink-0 text-brand-600" aria-hidden="true" />
+                  <div>
+                    <dt className="font-display font-bold text-navy-900">Office</dt>
+                    <dd className="mt-1">{business.address}</dd>
+                  </div>
                 </div>
-              </div>
+              )}
             </dl>
           </div>
         </div>

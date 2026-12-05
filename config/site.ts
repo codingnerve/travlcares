@@ -104,7 +104,7 @@ export const business = {
   /** Public email – only if the business later provides one. */
   email: null as string | null,
   /** Effective date shown on legal pages, e.g. "October 29, 2026". */
-  legalEffectiveDate: null as string | null,
+  legalEffectiveDate: "December 5, 2026" as string | null,
 };
 
 export const socialLinks: { label: string; href: string }[] = [];

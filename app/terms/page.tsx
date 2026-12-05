@@ -1,5 +1,4 @@
 import { LegalPage } from "@/components/layout/LegalPage";
-import { Placeholder } from "@/components/ui/Placeholder";
 import { brand, business } from "@/config/site";
 import { pageMetadata } from "@/lib/seo";
 
@@ -14,7 +13,7 @@ export default function TermsPage() {
     <LegalPage title="Terms of Use" path="/terms">
       <p>
         These terms apply to your use of {brand.domain}, operated by{" "}
-        {business.legalName ?? <Placeholder>Legal business name</Placeholder>}.
+        {business.legalName ?? brand.name}.
         By using the site you agree to them.
       </p>
 
@@ -40,18 +39,14 @@ export default function TermsPage() {
 
       <h2>Fees, changes and refunds</h2>
       <p>
-        <Placeholder>
-          Service fees, payment, cancellation, change and refund terms for
-          flights and cabs, to be provided by the business
-        </Placeholder>
+        Prices, service fees, payment, cancellation, change and refund
+        conditions depend on the airline, the cab operator and the booking. Ask
+        for the total price and these conditions before you agree to book.
       </p>
 
       <h2>Registration and availability</h2>
       <p>
-        Services may not be available in all states.{" "}
-        {business.licensing ?? (
-          <Placeholder>Seller of travel registrations, as required</Placeholder>
-        )}
+        Services may not be available in all states. {business.licensing}
       </p>
 
       <h2>Accuracy</h2>
@@ -71,14 +66,6 @@ export default function TermsPage() {
       <p>
         Any other company names mentioned belong to their owners. {brand.name}{" "}
         is not affiliated with those companies unless stated expressly.
-      </p>
-
-      <h2>Limitation of liability</h2>
-      <p>
-        <Placeholder>
-          Limitation of liability, governing law, and dispute terms to be
-          drafted or confirmed by counsel.
-        </Placeholder>
       </p>
 
       <h2>Changes</h2>
