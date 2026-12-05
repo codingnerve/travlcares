@@ -1,6 +1,6 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Plane } from "lucide-react";
-import { JetArt } from "@/components/art/JetArt";
 import { AirlineNotice } from "@/components/travel/AirlineNotice";
 import { RouteFinder } from "@/components/travel/RouteFinder";
 import { CallButton } from "@/components/ui/CallButton";
@@ -47,7 +47,17 @@ export function FlightHero() {
           </div>
         </div>
         <div className="animate-rise lg:col-span-6 [animation-delay:120ms]">
-          <JetArt className="block h-auto w-full" />
+          <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl shadow-2xl ring-1 ring-white/15">
+            <Image
+              src="/images/travel/hero-flight.jpg"
+              alt="Aircraft wing above sunlit clouds during flight"
+              fill
+              priority
+              sizes="(min-width: 1024px) 580px, 100vw"
+              className="object-cover"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-navy-950/60 via-transparent to-transparent" />
+          </div>
         </div>
       </div>
       <div className="container-page pb-14 pt-8 lg:pb-20">
@@ -69,32 +79,54 @@ export function PopularRoutes() {
             availability is confirmed for your dates.
           </p>
         </SectionHeading>
-        <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {featured.map((r) => (
-            <li key={routeId(r)} className="flex flex-col border border-line p-6 shadow-lift">
-              <p className="eyebrow">{r.region}</p>
-              <p className="mt-4 flex items-center justify-between gap-3 font-display text-4xl font-extrabold text-navy-900">
-                <span>{r.from}</span>
-                <span aria-hidden="true" className="flex flex-1 items-center gap-2 text-brand-500">
-                  <span className="h-px flex-1 border-t-2 border-dashed border-brand-100" />
-                  <Plane className="size-5 rotate-45" />
-                  <span className="h-px flex-1 border-t-2 border-dashed border-brand-100" />
-                </span>
-                <span className="sr-only">to</span>
-                <span>{r.to}</span>
-              </p>
-              <h3 className="mt-2 font-display text-lg font-bold text-navy-900">
-                {airports[r.from].city} to {airports[r.to].city}
-              </h3>
-              <p className="mt-1 text-sm text-muted">
-                About {routeMiles(r).toLocaleString("en-US")} miles · roughly {routeDuration(r)}
-                {r.mint ? " · Mint offered" : ""}
-              </p>
-              <div className="mt-5">
-                <CallButton location={`home-route-${routeId(r)}`} label="Call About Flights" variant="navy" className="w-full" />
-              </div>
-            </li>
-          ))}
+        <ul className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {featured.map((r) => {
+            const dest = airports[r.to];
+            return (
+              <li key={routeId(r)} className="flex flex-col overflow-hidden border border-line bg-white shadow-lift">
+                <div className="relative aspect-[16/9] w-full overflow-hidden bg-navy-900">
+                  <Image
+                    src={dest.image}
+                    alt={`${dest.city} (${r.to})`}
+                    fill
+                    sizes="(min-width: 1024px) 380px, (min-width: 640px) 50vw, 100vw"
+                    className="object-cover transition-transform duration-500 hover:scale-105"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-navy-950/75 via-navy-950/15 to-transparent" />
+                  <p className="absolute bottom-3 left-4 right-4 flex items-center justify-between text-xs font-bold uppercase tracking-widest text-white">
+                    <span>{r.region}</span>
+                    {r.mint && (
+                      <span className="rounded-full bg-sun-400 px-2.5 py-0.5 text-[0.6875rem] font-extrabold text-navy-900">
+                        Mint
+                      </span>
+                    )}
+                  </p>
+                </div>
+                <div className="flex flex-1 flex-col p-6">
+                  <p className="flex items-center justify-between gap-3 font-display text-3xl font-extrabold text-navy-900">
+                    <span>{r.from}</span>
+                    <span aria-hidden="true" className="flex flex-1 items-center gap-2 text-brand-500">
+                      <span className="h-px flex-1 border-t-2 border-dashed border-brand-100" />
+                      <Plane className="size-5 rotate-45" />
+                      <span className="h-px flex-1 border-t-2 border-dashed border-brand-100" />
+                    </span>
+                    <span className="sr-only">to</span>
+                    <span>{r.to}</span>
+                  </p>
+                  <h3 className="mt-2 font-display text-lg font-bold text-navy-900">
+                    {airports[r.from].city} to {dest.city}
+                  </h3>
+                  <p className="mt-1 text-sm text-muted">
+                    About {routeMiles(r).toLocaleString("en-US")} miles · roughly {routeDuration(r)}
+                    {r.mint ? " · Mint offered" : ""}
+                  </p>
+                  <div className="mt-auto pt-5">
+                    <CallButton location={`home-route-${routeId(r)}`} label="Call About Flights" variant="navy" className="w-full" />
+                  </div>
+                </div>
+              </li>
+            );
+          })}
         </ul>
         <div className="mt-8">
           <Link href="/airlines#routes" className={moreLink}>
@@ -114,11 +146,22 @@ export function OnboardPreview() {
         <SectionHeading id="onboard-heading" eyebrow="On board" title="Choose how you fly">
           <p>Cabin features vary by aircraft, route and fare.</p>
         </SectionHeading>
-        <ul className="mt-12 grid gap-px border border-line bg-line md:grid-cols-3">
+        <ul className="mt-12 grid gap-6 md:grid-cols-3">
           {cabins.map((c) => (
-            <li key={c.name} className="bg-white p-7">
-              <h3 className="font-display text-2xl font-extrabold text-navy-900">{c.name}</h3>
-              <p className="mt-3 text-muted">{c.body}</p>
+            <li key={c.name} className="overflow-hidden border border-line bg-white shadow-lift">
+              <div className="relative aspect-[16/9] w-full overflow-hidden bg-navy-900">
+                <Image
+                  src={c.image}
+                  alt={`${c.name} cabin seating`}
+                  fill
+                  sizes="(min-width: 768px) 380px, 100vw"
+                  className="object-cover"
+                />
+              </div>
+              <div className="p-7">
+                <h3 className="font-display text-2xl font-extrabold text-navy-900">{c.name}</h3>
+                <p className="mt-3 text-muted">{c.body}</p>
+              </div>
             </li>
           ))}
         </ul>
@@ -159,7 +202,15 @@ export function FleetPreview() {
             </Link>
           </div>
         </div>
-        <JetArt className="block h-auto w-full" />
+        <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl shadow-2xl ring-1 ring-white/15">
+          <Image
+            src="/images/travel/fleet-jet.jpg"
+            alt="Twin-engine commercial passenger jet taking off"
+            fill
+            sizes="(min-width: 1024px) 580px, 100vw"
+            className="object-cover"
+          />
+        </div>
       </div>
     </section>
   );

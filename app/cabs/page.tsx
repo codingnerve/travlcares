@@ -1,5 +1,5 @@
+import Image from "next/image";
 import { Briefcase, Users } from "lucide-react";
-import { CabArt } from "@/components/art/CabArt";
 import { FinalCta } from "@/components/home/FinalCta";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { CallButton } from "@/components/ui/CallButton";
@@ -36,7 +36,16 @@ export default function CabsPage() {
               </div>
             </div>
             <div className="lg:col-span-6">
-              <CabArt className="block h-auto w-full" />
+              <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl shadow-2xl ring-1 ring-white/15">
+                <Image
+                  src="/images/travel/cabs-hero.jpg"
+                  alt="Executive sedan cab waiting outside a bright airport terminal entrance"
+                  fill
+                  priority
+                  sizes="(min-width: 1024px) 580px, 100vw"
+                  className="object-cover"
+                />
+              </div>
             </div>
           </div>
         </div>
@@ -64,22 +73,33 @@ export default function CabsPage() {
           <SectionHeading id="vehicles-heading" eyebrow="Vehicles" title="Pick the right size">
             <p>Capacities are typical figures. The exact vehicle can vary.</p>
           </SectionHeading>
-          <ul className="mt-12 grid gap-5 md:grid-cols-3">
+          <ul className="mt-12 grid gap-6 md:grid-cols-3">
             {vehicles.map((v) => (
-              <li key={v.name} className="flex flex-col bg-white p-7 ring-1 ring-line">
-                <h3 className="font-display text-2xl font-extrabold text-navy-900">{v.name}</h3>
-                <p className="mt-2 text-muted">{v.bestFor}</p>
-                <ul className="mb-6 mt-5 space-y-2.5 border-t border-line pt-5 font-semibold text-navy-900">
-                  <li className="flex items-center gap-3">
-                    <Users className="size-5 text-brand-600" aria-hidden="true" />
-                    {v.passengers} passengers
-                  </li>
-                  <li className="flex items-center gap-3">
-                    <Briefcase className="size-5 text-brand-600" aria-hidden="true" />
-                    {v.bags}
-                  </li>
-                </ul>
-                <CallButton location={`cabs-${v.name}`} label="Call to Book" variant="navy" className="mt-auto" />
+              <li key={v.name} className="flex flex-col overflow-hidden bg-white ring-1 ring-line shadow-lift">
+                <div className="relative aspect-[16/9] w-full overflow-hidden bg-navy-900">
+                  <Image
+                    src={v.image}
+                    alt={`${v.name} cab vehicle`}
+                    fill
+                    sizes="(min-width: 768px) 380px, 100vw"
+                    className="object-cover"
+                  />
+                </div>
+                <div className="flex flex-1 flex-col p-7">
+                  <h3 className="font-display text-2xl font-extrabold text-navy-900">{v.name}</h3>
+                  <p className="mt-2 text-muted">{v.bestFor}</p>
+                  <ul className="mb-6 mt-5 space-y-2.5 border-t border-line pt-5 font-semibold text-navy-900">
+                    <li className="flex items-center gap-3">
+                      <Users className="size-5 text-brand-600" aria-hidden="true" />
+                      {v.passengers} passengers
+                    </li>
+                    <li className="flex items-center gap-3">
+                      <Briefcase className="size-5 text-brand-600" aria-hidden="true" />
+                      {v.bags}
+                    </li>
+                  </ul>
+                  <CallButton location={`cabs-${v.name}`} label="Call to Book" variant="navy" className="mt-auto" />
+                </div>
               </li>
             ))}
           </ul>
@@ -97,8 +117,17 @@ export default function CabsPage() {
           <ul className="mt-12 border-t border-navy-900">
             {airportRides.map((r) => (
               <li key={r.airport} className="flex flex-col gap-3 border-b border-line py-5 sm:flex-row sm:items-center sm:justify-between">
-                <div className="flex items-center gap-5">
-                  <span className="w-14 font-display text-xl font-extrabold text-brand-600">{r.airport}</span>
+                <div className="flex items-center gap-4">
+                  <div className="relative h-14 w-20 shrink-0 overflow-hidden rounded-lg bg-navy-900 ring-1 ring-line">
+                    <Image
+                      src={`/images/destinations/${r.airport.toLowerCase()}.jpg`}
+                      alt={r.from}
+                      fill
+                      sizes="80px"
+                      className="object-cover"
+                    />
+                  </div>
+                  <span className="w-12 font-display text-xl font-extrabold text-brand-600">{r.airport}</span>
                   <div>
                     <h3 className="font-display text-lg font-bold text-navy-900">
                       {r.from} to {r.to}

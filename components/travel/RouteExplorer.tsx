@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { Car, Plane } from "lucide-react";
 import { CallButton } from "@/components/ui/CallButton";
@@ -135,41 +136,55 @@ export function RouteExplorer() {
           </svg>
         </div>
 
-        <div aria-live="polite" className="flex flex-col border border-line bg-white p-6 lg:col-span-4">
-          <p className="eyebrow">{selected.region}</p>
-          <h3 className="mt-3 flex items-center gap-3 font-display text-3xl font-extrabold text-navy-900">
-            {selected.from}
-            <Plane className="size-6 rotate-45 text-brand-600" aria-hidden="true" />
-            <span className="sr-only">to</span>
-            {selected.to}
-          </h3>
-          <p className="mt-1 font-semibold">
-            {from.city} to {to.city}
-          </p>
-          <dl className="mt-5 divide-y divide-line border-y border-line text-sm">
-            {[
-              ["Departs", from.name],
-              ["Arrives", to.name],
-              ["Distance", `About ${routeMiles(selected).toLocaleString("en-US")} miles`],
-              ["Flight time", `Roughly ${routeDuration(selected)} (estimate)`],
-              ["Premium cabin", selected.mint ? "Mint offered on this route" : "Check at time of booking"],
-              ["Season", selected.season ?? "Check dates when booking"],
-            ].map(([term, value]) => (
-              <div key={term} className="flex justify-between gap-4 py-2.5">
-                <dt className="text-muted">{term}</dt>
-                <dd className="text-right font-semibold text-navy-900">{value}</dd>
-              </div>
-            ))}
-          </dl>
-          <div className="mt-6 space-y-3">
-            <CallButton location={`route-${routeId(selected)}`} label="Call About This Route" className="w-full" />
-            <Link
-              href="/cabs"
-              className="flex min-h-11 items-center justify-center gap-2 font-bold text-brand-600 hover:text-brand-700"
-            >
-              <Car className="size-4" aria-hidden="true" />
-              Need an airport cab too?
-            </Link>
+        <div aria-live="polite" className="flex flex-col overflow-hidden border border-line bg-white lg:col-span-4">
+          <div className="relative aspect-[16/9] w-full overflow-hidden bg-navy-900">
+            <Image
+              src={to.image}
+              alt={`${to.city} (${selected.to})`}
+              fill
+              sizes="(min-width: 1024px) 380px, 100vw"
+              className="object-cover"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-navy-950/75 via-navy-950/15 to-transparent" />
+            <p className="absolute bottom-3 left-5 text-xs font-bold uppercase tracking-widest text-white">
+              {selected.region}
+            </p>
+          </div>
+          <div className="flex flex-1 flex-col p-6">
+            <h3 className="flex items-center gap-3 font-display text-3xl font-extrabold text-navy-900">
+              {selected.from}
+              <Plane className="size-6 rotate-45 text-brand-600" aria-hidden="true" />
+              <span className="sr-only">to</span>
+              {selected.to}
+            </h3>
+            <p className="mt-1 font-semibold">
+              {from.city} to {to.city}
+            </p>
+            <dl className="mt-5 divide-y divide-line border-y border-line text-sm">
+              {[
+                ["Departs", from.name],
+                ["Arrives", to.name],
+                ["Distance", `About ${routeMiles(selected).toLocaleString("en-US")} miles`],
+                ["Flight time", `Roughly ${routeDuration(selected)} (estimate)`],
+                ["Premium cabin", selected.mint ? "Mint offered on this route" : "Check at time of booking"],
+                ["Season", selected.season ?? "Check dates when booking"],
+              ].map(([term, value]) => (
+                <div key={term} className="flex justify-between gap-4 py-2.5">
+                  <dt className="text-muted">{term}</dt>
+                  <dd className="text-right font-semibold text-navy-900">{value}</dd>
+                </div>
+              ))}
+            </dl>
+            <div className="mt-auto space-y-3 pt-6">
+              <CallButton location={`route-${routeId(selected)}`} label="Call About This Route" className="w-full" />
+              <Link
+                href="/cabs"
+                className="flex min-h-11 items-center justify-center gap-2 font-bold text-brand-600 hover:text-brand-700"
+              >
+                <Car className="size-4" aria-hidden="true" />
+                Need an airport cab too?
+              </Link>
+            </div>
           </div>
         </div>
       </div>

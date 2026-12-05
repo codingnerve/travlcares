@@ -27,18 +27,21 @@ export const cabServices = [
 export const vehicles = [
   {
     name: "Sedan",
+    image: "/images/travel/vehicle-sedan.jpg",
     passengers: "Up to 3",
     bags: "About 2 large bags",
     bestFor: "Solo travelers, couples and business trips",
   },
   {
     name: "SUV",
+    image: "/images/travel/vehicle-suv.jpg",
     passengers: "Up to 5",
     bags: "About 4 large bags",
     bestFor: "Families and travelers with extra luggage",
   },
   {
     name: "Passenger van",
+    image: "/images/travel/vehicle-van.jpg",
     passengers: "6 or more",
     bags: "About 6 large bags",
     bestFor: "Groups, events and cruise transfers",

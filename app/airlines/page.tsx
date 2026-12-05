@@ -1,4 +1,4 @@
-import { JetArt } from "@/components/art/JetArt";
+import Image from "next/image";
 import { FinalCta } from "@/components/home/FinalCta";
 import { AirlineNotice } from "@/components/travel/AirlineNotice";
 import { RouteExplorer } from "@/components/travel/RouteExplorer";
@@ -43,7 +43,16 @@ export default function AirlinesPage() {
               </div>
             </div>
             <div className="lg:col-span-6">
-              <JetArt className="block h-auto w-full" />
+              <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl shadow-2xl ring-1 ring-white/15">
+                <Image
+                  src="/images/travel/fleet-jet.jpg"
+                  alt="Twin-engine commercial passenger jet climbing after takeoff"
+                  fill
+                  priority
+                  sizes="(min-width: 1024px) 580px, 100vw"
+                  className="object-cover"
+                />
+              </div>
             </div>
           </div>
           <AirlineNotice className="mt-8" />
@@ -68,12 +77,23 @@ export default function AirlinesPage() {
           </SectionHeading>
           <ul className="mt-12 border-t border-navy-900">
             {aircraft.map((a) => (
-              <li key={a.name} className="grid gap-3 border-b border-line py-7 md:grid-cols-12 md:gap-8">
-                <div className="md:col-span-5">
+              <li key={a.name} className="grid items-center gap-6 border-b border-line py-8 md:grid-cols-12 md:gap-8">
+                <div className="md:col-span-4">
+                  <div className="relative aspect-[16/10] w-full overflow-hidden rounded-xl bg-navy-900 shadow-sm ring-1 ring-line">
+                    <Image
+                      src={a.image}
+                      alt={a.name}
+                      fill
+                      sizes="(min-width: 768px) 360px, 100vw"
+                      className="object-cover"
+                    />
+                  </div>
+                </div>
+                <div className="md:col-span-4">
                   <p className="eyebrow">{a.role}</p>
                   <h3 className="mt-2 font-display text-2xl font-extrabold text-navy-900">{a.name}</h3>
                 </div>
-                <p className="text-muted md:col-span-7">{a.body}</p>
+                <p className="text-muted md:col-span-4">{a.body}</p>
               </li>
             ))}
           </ul>
@@ -88,19 +108,30 @@ export default function AirlinesPage() {
               current rules before booking.
             </p>
           </SectionHeading>
-          <ul className="mt-12 grid gap-5 md:grid-cols-3">
+          <ul className="mt-12 grid gap-6 md:grid-cols-3">
             {cabins.map((c) => (
-              <li key={c.name} className="border border-line p-7 shadow-lift">
-                <h3 className="font-display text-2xl font-extrabold text-navy-900">{c.name}</h3>
-                <p className="mt-3 text-muted">{c.body}</p>
-                <ul className="mt-5 space-y-2 border-t border-line pt-5 text-[0.9375rem]">
-                  {c.points.map((p) => (
-                    <li key={p} className="flex gap-3">
-                      <span aria-hidden="true" className="mt-2.5 size-1.5 shrink-0 rounded-full bg-aqua-600" />
-                      {p}
-                    </li>
-                  ))}
-                </ul>
+              <li key={c.name} className="overflow-hidden border border-line bg-white shadow-lift">
+                <div className="relative aspect-[16/9] w-full overflow-hidden bg-navy-900">
+                  <Image
+                    src={c.image}
+                    alt={`${c.name} cabin seating`}
+                    fill
+                    sizes="(min-width: 768px) 380px, 100vw"
+                    className="object-cover"
+                  />
+                </div>
+                <div className="p-7">
+                  <h3 className="font-display text-2xl font-extrabold text-navy-900">{c.name}</h3>
+                  <p className="mt-3 text-muted">{c.body}</p>
+                  <ul className="mt-5 space-y-2 border-t border-line pt-5 text-[0.9375rem]">
+                    {c.points.map((p) => (
+                      <li key={p} className="flex gap-3">
+                        <span aria-hidden="true" className="mt-2.5 size-1.5 shrink-0 rounded-full bg-aqua-600" />
+                        {p}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               </li>
             ))}
           </ul>
