@@ -27,11 +27,10 @@ npm run start    # serve the production build
 Everything the business must supply lives in **`config/site.ts`** or the
 environment. Until then, the site shows clearly marked placeholders.
 
-1. **Phone number.** Set `NEXT_PUBLIC_PHONE_DISPLAY` and `NEXT_PUBLIC_PHONE_E164`
-   (see `.env.example`), or edit `phone` in `config/site.ts`. Every call button,
-   link, and the mobile call bar read from this one place. The placeholder is
-   `(000) 000-0000`; a dev-only banner and a production build warning remind you
-   while it is in use.
+1. **Phone number.** The site uses `(877) 694-3555`, set in `config/site.ts`.
+   Every call button, link, and the mobile call bar read from this one place.
+   `NEXT_PUBLIC_PHONE_DISPLAY` and `NEXT_PUBLIC_PHONE_E164` override it when
+   set (see `.env.example`), so check your host's settings.
 2. **Airline relationship.** The site says Travlcares is independent of
    JetBlue (`components/travel/AirlineNotice.tsx`, footer, FAQs, terms). Keep
    those notices, do not add airline logos, and do not present the phone number

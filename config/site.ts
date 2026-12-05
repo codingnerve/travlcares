@@ -4,7 +4,7 @@
  * Everything the business needs to confirm before launch lives in this file
  * (or in the environment variables documented in `.env.example`):
  *
- *   1. PHONE            – replace the placeholder number.
+ *   1. PHONE            – the business number used by every call link.
  *   2. INSURANCE CATEGORIES – set `confirmed: true` only for products the
  *      business actually offers and is licensed to discuss or arrange.
  *   3. BUSINESS DETAILS – legal name, licensing, states, address and hours.
@@ -21,13 +21,13 @@ export const SITE_URL = (
 /* 1. PHONE                                                                   */
 /* -------------------------------------------------------------------------- */
 
-/** Placeholder only. It is not a real Travlcares number. */
+/** Dummy value. Setting it through the environment triggers the warnings. */
 const PLACEHOLDER_E164 = "+10000000000";
-const PLACEHOLDER_DISPLAY = "(000) 000-0000";
 
-const phoneE164 = process.env.NEXT_PUBLIC_PHONE_E164 ?? PLACEHOLDER_E164;
+/* The business number. The environment variables override it when non-empty. */
+const phoneE164 = process.env.NEXT_PUBLIC_PHONE_E164 || "+18776943555";
 const phoneDisplay =
-  process.env.NEXT_PUBLIC_PHONE_DISPLAY ?? PLACEHOLDER_DISPLAY;
+  process.env.NEXT_PUBLIC_PHONE_DISPLAY || "(877) 694-3555";
 
 export const phone = {
   /** Shown to visitors, e.g. "(800) 555-0123". */
