@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import {
   BookingSteps,
-  CabTeaser,
+  FleetPreview,
   FlightHero,
   OnboardPreview,
   PopularRoutes,
@@ -11,9 +11,9 @@ import { FinalCta } from "@/components/home/FinalCta";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { brand, phone, SITE_URL } from "@/config/site";
 
-const title = `${brand.name} | Flights and Airport Cabs by Phone`;
+const title = `${brand.name} | Plan Your Flights by Phone`;
 const description =
-  "Explore JetBlue routes and cab service, then call Travlcares to plan your trip. Independent travel service, not affiliated with JetBlue.";
+  "Explore JetBlue routes, aircraft and cabins, then call Travlcares to plan your trip. Independent travel service, not affiliated with JetBlue.";
 
 export const metadata: Metadata = {
   title: { absolute: title },
@@ -35,7 +35,7 @@ export default function HomePage() {
       <FlightHero />
       <PopularRoutes />
       <OnboardPreview />
-      <CabTeaser />
+      <FleetPreview />
       <BookingSteps />
       <TravelFaq />
       <FinalCta />

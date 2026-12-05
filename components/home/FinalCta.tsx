@@ -3,7 +3,7 @@ import { phone } from "@/config/site";
 
 export function FinalCta({
   heading = "Ready to plan your trip?",
-  copy = "Call Travlcares about flights and cab rides. Travlcares is an independent travel service, not an airline.",
+  copy = "Call Travlcares about routes and flights. Travlcares is an independent travel service, not an airline.",
   label = "Call to Book",
   location = "final-cta",
 }: {

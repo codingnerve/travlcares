@@ -1,31 +1,40 @@
 import type { Faq } from "@/content/faqs";
 
-/** Homepage and contact FAQs. */
+const independence: Faq = {
+  q: "Is Travlcares part of JetBlue?",
+  a: "No. Travlcares is an independent travel service. We are not JetBlue, not endorsed by JetBlue, and not JetBlue's customer service. You can also book or manage a trip directly with the airline at jetblue.com.",
+};
+
+const howToCall =
+  "Call the Travlcares phone number shown on this page. On a mobile device, tapping any call button opens your phone's dialer.";
+
+const liveData: Faq = {
+  q: "Are the routes and flight times on this site live?",
+  a: "No. They are general reference information. Routes and schedules change, some routes are seasonal, and flight times shown are estimates based on distance. Availability and exact times are confirmed for your travel dates.",
+};
+
+const beforeCalling: Faq = {
+  q: "What should I have ready when I call about a flight?",
+  a: "Your departure and arrival cities, travel dates, number of travelers and any seat or baggage needs. Please do not share passport or payment details until you have confirmed how they will be handled.",
+};
+
+/** Homepage FAQs: flights only. */
+export const flightFaqs: Faq[] = [
+  independence,
+  { q: "How do I book a flight?", a: howToCall },
+  liveData,
+  {
+    q: "How much does a flight cost?",
+    a: "Prices depend on the date, route, fare type and availability, so we do not publish them here. Ask for the total price, including any service fees, before you agree to anything.",
+  },
+  beforeCalling,
+];
+
+/** Contact page FAQs. */
 export const travelFaqs: Faq[] = [
-  {
-    q: "Is Travlcares part of JetBlue?",
-    a: "No. Travlcares is an independent travel service. We are not JetBlue, not endorsed by JetBlue, and not JetBlue's customer service. You can also book or manage a trip directly with the airline at jetblue.com.",
-  },
-  {
-    q: "How do I book a flight or a cab?",
-    a: "Call the Travlcares phone number shown on this page. On a mobile device, tapping any call button opens your phone's dialer.",
-  },
-  {
-    q: "Are the routes and flight times on this site live?",
-    a: "No. They are general reference information. Routes and schedules change, some routes are seasonal, and flight times shown are estimates based on distance. Availability and exact times are confirmed for your travel dates.",
-  },
-  {
-    q: "How much does a flight or ride cost?",
-    a: "Prices depend on the date, route, fare type or vehicle, and availability, so we do not publish them here. Ask for the total price, including any service fees, before you agree to anything.",
-  },
-  {
-    q: "What should I have ready when I call about a flight?",
-    a: "Your departure and arrival cities, travel dates, number of travelers and any seat or baggage needs. Please do not share passport or payment details until you have confirmed how they will be handled.",
-  },
-  {
-    q: "Can I arrange an airport cab along with my flight?",
-    a: "Yes, you can ask about both on the same call. Have your pickup address, flight timing, passenger count and number of bags ready.",
-  },
+  independence,
+  { q: "How do I book a flight or a cab?", a: howToCall },
+  liveData,
 ];
 
 export const cabFaqs: Faq[] = [

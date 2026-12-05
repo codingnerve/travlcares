@@ -116,9 +116,9 @@ export const socialLinks: { label: string; href: string }[] = [];
 export const brand = {
   name: "Travlcares",
   domain: "travlcares.com",
-  tagline: "Flights and airport cabs by phone.",
+  tagline: "Flights by phone.",
   description:
-    "Travlcares is an independent travel service helping people in the United States plan flights and cab rides by phone.",
+    "Travlcares is an independent travel service helping people in the United States plan flights by phone.",
   copyrightYear: 2026,
 } as const;
 

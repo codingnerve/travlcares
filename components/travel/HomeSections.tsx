@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { ArrowRight, Plane } from "lucide-react";
-import { CabArt } from "@/components/art/CabArt";
 import { JetArt } from "@/components/art/JetArt";
 import { AirlineNotice } from "@/components/travel/AirlineNotice";
 import { RouteFinder } from "@/components/travel/RouteFinder";
@@ -9,6 +8,7 @@ import { FaqList } from "@/components/ui/FaqList";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { JsonLd } from "@/components/seo/JsonLd";
 import {
+  aircraft,
   airline,
   airports,
   cabins,
@@ -18,8 +18,7 @@ import {
   routeId,
   routeMiles,
 } from "@/content/airline";
-import { cabServices } from "@/content/cabs";
-import { travelFaqs } from "@/content/travel-faqs";
+import { flightFaqs } from "@/content/travel-faqs";
 
 const moreLink =
   "group inline-flex min-h-11 items-center gap-1.5 font-bold text-brand-600 hover:text-brand-700";
@@ -29,14 +28,13 @@ export function FlightHero() {
     <section aria-labelledby="hero-heading" className="on-dark bg-navy-900 text-white">
       <div className="container-page grid items-center gap-8 pt-14 lg:grid-cols-12 lg:pt-20">
         <div className="animate-rise lg:col-span-6">
-          <p className="eyebrow !text-sun-300">Flights and airport cabs, by phone</p>
+          <p className="eyebrow !text-sun-300">Flights, by phone</p>
           <h1 id="hero-heading" className="h-display mt-5 !text-white">
             Your next flight starts with one call.
           </h1>
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-navy-200 sm:text-xl">
-            Explore {airline.name} routes, plan your trip and add a cab to or
-            from the airport. Travlcares is an independent travel service, not
-            the airline.
+            Explore {airline.name} routes, compare cabins and plan your trip.
+            Travlcares is an independent travel service, not the airline.
           </p>
           <div className="mt-9 flex flex-col gap-3 sm:flex-row">
             <CallButton location="hero" label="Call to Book" size="lg" />
@@ -135,33 +133,33 @@ export function OnboardPreview() {
   );
 }
 
-export function CabTeaser() {
+export function FleetPreview() {
   return (
-    <section aria-labelledby="cab-heading" className="on-dark section-y bg-navy-900 text-white">
+    <section aria-labelledby="fleet-heading" className="on-dark section-y bg-navy-900 text-white">
       <div className="container-page grid items-center gap-12 lg:grid-cols-2">
         <div>
-          <SectionHeading id="cab-heading" eyebrow="Cab service" title="Landed? Your ride can be sorted too." tone="dark">
-            <p>Ask about airport transfers and other rides on the same call.</p>
+          <SectionHeading id="fleet-heading" eyebrow="The jets" title={`Aircraft ${airline.name} flies`} tone="dark">
+            <p>The aircraft assigned to a flight can change at any time.</p>
           </SectionHeading>
-          <ul className="mt-6 space-y-2.5">
-            {cabServices.map((s) => (
-              <li key={s.title} className="flex items-center gap-3">
-                <span aria-hidden="true" className="size-1.5 rounded-full bg-sun-400" />
-                {s.title}
+          <ul className="mt-8 divide-y divide-white/15 border-y border-white/15">
+            {aircraft.map((a) => (
+              <li key={a.name} className="py-4">
+                <h3 className="font-display text-lg font-bold !text-white">{a.name}</h3>
+                <p className="text-sm text-navy-200">{a.role}</p>
               </li>
             ))}
           </ul>
           <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-            <CallButton location="home-cab" label="Call for a Cab" size="lg" />
+            <CallButton location="home-fleet" label="Call About Flights" size="lg" />
             <Link
-              href="/cabs"
+              href="/airlines#aircraft"
               className="inline-flex min-h-14 items-center justify-center rounded-md border-2 border-white/60 px-7 py-3.5 text-lg font-bold text-white hover:bg-white hover:text-navy-900"
             >
-              Explore Cab Service
+              Aircraft Details
             </Link>
           </div>
         </div>
-        <CabArt className="block h-auto w-full" />
+        <JetArt className="block h-auto w-full" />
       </div>
     </section>
   );
@@ -169,7 +167,7 @@ export function CabTeaser() {
 
 const steps = [
   { title: "Pick your route", body: "Browse routes and note your cities, dates and number of travelers." },
-  { title: "Call Travlcares", body: "We talk through flight options and any cab you need." },
+  { title: "Call Travlcares", body: "We talk through routes, dates and flight options." },
   { title: "Check the details", body: "Confirm the total price, fees, fare rules and times before you agree to book." },
 ];
 
@@ -205,14 +203,14 @@ export function TravelFaq() {
           </div>
         </div>
         <div className="lg:col-span-8">
-          <FaqList faqs={travelFaqs} />
+          <FaqList faqs={flightFaqs} />
         </div>
       </div>
       <JsonLd
         data={{
           "@context": "https://schema.org",
           "@type": "FAQPage",
-          mainEntity: travelFaqs.map((f) => ({
+          mainEntity: flightFaqs.map((f) => ({
             "@type": "Question",
             name: f.q,
             acceptedAnswer: { "@type": "Answer", text: f.a },

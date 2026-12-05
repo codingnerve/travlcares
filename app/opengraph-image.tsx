@@ -3,7 +3,7 @@ import path from "node:path";
 import { ImageResponse } from "next/og";
 import { brand } from "@/config/site";
 
-export const alt = `${brand.name}: flights and airport cabs by phone`;
+export const alt = `${brand.name}: plan your flights by phone`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -39,7 +39,7 @@ export default function OpenGraphImage() {
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
           <div style={{ fontSize: 84, fontWeight: 800, lineHeight: 1.05 }}>
-            Flights and airport cabs, one call.
+            Your next flight starts with one call.
           </div>
           <div style={{ fontSize: 34, color: "#C3D3E2" }}>
             Independent travel service. Explore routes, then call us.

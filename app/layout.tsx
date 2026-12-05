@@ -23,7 +23,7 @@ const body = Inter({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: `${brand.name} | Flights and Airport Cabs by Phone`,
+    default: `${brand.name} | Plan Your Flights by Phone`,
     template: `%s | ${brand.name}`,
   },
   description: brand.description,
