@@ -5,17 +5,9 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
 import { CallButton } from "@/components/ui/CallButton";
+import type { NavItem } from "@/config/site";
 
-type NavItem = { label: string; href: string; hasMenu?: boolean };
-type ProductLink = { name: string; href: string };
-
-export function MobileMenu({
-  nav,
-  products,
-}: {
-  nav: NavItem[];
-  products: ProductLink[];
-}) {
+export function MobileMenu({ nav }: { nav: NavItem[] }) {
   // Open state is tied to the path it was opened on, so navigating closes it.
   const [openPath, setOpenPath] = useState<string | null>(null);
   const panelId = useId();
@@ -71,16 +63,16 @@ export function MobileMenu({
                 >
                   {item.label}
                 </Link>
-                {item.hasMenu && products.length > 0 && (
+                {item.children && (
                   <ul className="mb-2 ml-1 border-l-2 border-brand-100 pl-4">
-                    {products.map((p) => (
-                      <li key={p.href}>
+                    {item.children.map((c) => (
+                      <li key={c.href}>
                         <Link
-                          href={p.href}
+                          href={c.href}
                           onClick={() => setOpen(false)}
                           className="block py-2 text-[0.9375rem] font-medium text-ink"
                         >
-                          {p.name}
+                          {c.label}
                         </Link>
                       </li>
                     ))}
@@ -92,7 +84,7 @@ export function MobileMenu({
           <div className="mt-4 pb-2">
             <CallButton
               location="mobile-menu"
-              label="Call an Agent"
+              label="Call Us"
               showNumber
               className="w-full"
             />

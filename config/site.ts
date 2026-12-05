@@ -116,9 +116,9 @@ export const socialLinks: { label: string; href: string }[] = [];
 export const brand = {
   name: "Travlcares",
   domain: "travlcares.com",
-  tagline: "Insurance for what matters.",
+  tagline: "Flights and airport cabs by phone.",
   description:
-    "Travlcares helps people in the United States understand their insurance options and connect with an agent by phone.",
+    "Travlcares is an independent travel service helping people in the United States plan flights and cab rides by phone.",
   copyrightYear: 2026,
 } as const;
 
@@ -133,25 +133,43 @@ export const images: Record<
 > = {
   hero: {
     src: "/images/hero.jpg",
-    alt: "A family at home reviewing their insurance options together",
+    alt: "A traveler planning a trip",
     width: 1200,
     height: 1400,
   },
   about: {
     src: "/images/about.jpg",
-    alt: "A Travlcares agent on a call with a customer",
+    alt: "A travel agent wearing a headset, taking a call",
     width: 1200,
     height: 900,
   },
 };
 
-export const mainNav = [
+export type NavItem = {
+  label: string;
+  href: string;
+  children?: { label: string; href: string }[];
+};
+
+/**
+ * The insurance and resources sections are hidden: they are not linked here,
+ * and `redirects` in next.config.ts sends their URLs to the homepage.
+ */
+export const mainNav: NavItem[] = [
   { label: "Home", href: "/" },
-  { label: "Insurance Products", href: "/insurance", hasMenu: true },
+  {
+    label: "Airlines",
+    href: "/airlines",
+    children: [
+      { label: "Route map", href: "/airlines#routes" },
+      { label: "Aircraft", href: "/airlines#aircraft" },
+      { label: "Cabins and seats", href: "/airlines#cabins" },
+    ],
+  },
+  { label: "Cab Service", href: "/cabs" },
   { label: "About Us", href: "/about" },
-  { label: "Resources", href: "/resources" },
   { label: "Contact", href: "/contact" },
-] as const;
+];
 
 export const legalNav = [
   { label: "Privacy Policy", href: "/privacy" },

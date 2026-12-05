@@ -5,7 +5,7 @@ import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
   title: "Terms of Use",
-  description: `The terms for using the ${brand.name} website, including important information about its educational content.`,
+  description: `The terms for using the ${brand.name} website, including important information about its travel content.`,
   path: "/terms",
 });
 
@@ -18,29 +18,39 @@ export default function TermsPage() {
         By using the site you agree to them.
       </p>
 
-      <h2>Educational information only</h2>
+      <h2>Independent travel service</h2>
       <p>
-        Content on this website is general and educational. It is not an offer
-        or binding quotation of insurance, is not a substitute for the terms of
-        any insurance policy, and is not legal, tax, or financial advice.
-        Coverage, eligibility, exclusions, limits, and pricing are determined
-        by the specific policy and the insurer.
+        {brand.name} is not an airline. We are not affiliated with, endorsed
+        by, or acting as customer service for JetBlue or any other airline
+        unless stated expressly.
       </p>
 
-      <h2>No policy is issued through this website</h2>
+      <h2>General information only</h2>
       <p>
-        You cannot purchase, bind, or change a policy on this website. Speaking
-        with us by phone does not create coverage, and coverage does not begin
-        until a policy is issued by an insurer according to its terms.
+        Route, aircraft, cabin and ride information on this website is general
+        reference. It is not a live schedule, a fare quote, or a guarantee of
+        availability. Airline fare rules and operator conditions control.
       </p>
 
-      <h2>Licensing and availability</h2>
+      <h2>No booking is made through this website</h2>
       <p>
-        Products and services may not be available in all states.{" "}
+        You cannot buy a ticket or reserve a vehicle on this website. Speaking
+        with us by phone does not create a booking until it is confirmed.
+      </p>
+
+      <h2>Fees, changes and refunds</h2>
+      <p>
+        <Placeholder>
+          Service fees, payment, cancellation, change and refund terms for
+          flights and cabs, to be provided by the business
+        </Placeholder>
+      </p>
+
+      <h2>Registration and availability</h2>
+      <p>
+        Services may not be available in all states.{" "}
         {business.licensing ?? (
-          <Placeholder>
-            Agency licensing and licensed-state disclosures, as required
-          </Placeholder>
+          <Placeholder>Seller of travel registrations, as required</Placeholder>
         )}
       </p>
 
@@ -60,7 +70,7 @@ export default function TermsPage() {
       <h2>Third-party names</h2>
       <p>
         Any other company names mentioned belong to their owners. {brand.name}{" "}
-        is not affiliated with other insurance brands unless stated expressly.
+        is not affiliated with those companies unless stated expressly.
       </p>
 
       <h2>Limitation of liability</h2>

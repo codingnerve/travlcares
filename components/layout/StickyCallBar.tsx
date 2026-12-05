@@ -13,7 +13,7 @@ export function StickyCallBar() {
     >
       <CallButton
         location="sticky-bar"
-        label="Call an Agent"
+        label="Call to Book"
         showNumber
         className="w-full"
       />

@@ -3,10 +3,10 @@ import { Logo } from "@/components/ui/Logo";
 import { CallButton } from "@/components/ui/CallButton";
 import { Placeholder } from "@/components/ui/Placeholder";
 import { brand, business, legalNav, mainNav, phone } from "@/config/site";
-import { getPublishedProducts } from "@/lib/products";
+import { airline, airports, featuredRouteIds, getRoute } from "@/content/airline";
 
 export function Footer() {
-  const products = getPublishedProducts();
+  const featured = featuredRouteIds.map(getRoute).filter((r) => r !== undefined);
 
   return (
     <footer className="on-dark bg-navy-950 text-navy-200 pb-24 md:pb-0">
@@ -14,11 +14,10 @@ export function Footer() {
         <div className="md:col-span-5">
           <Logo tone="dark" />
           <p className="mt-5 max-w-sm text-[0.9375rem] leading-relaxed">
-            {brand.description} Call to talk through your coverage options with
-            an agent.
+            {brand.description}
           </p>
           <div className="mt-6">
-            <CallButton location="footer" label="Speak With an Agent" />
+            <CallButton location="footer" label="Call to Book" />
           </div>
           <p className="mt-4 text-sm">
             <a
@@ -32,49 +31,39 @@ export function Footer() {
           </p>
         </div>
 
-        <nav aria-label="Insurance products" className="md:col-span-3">
-          <h2 className="font-display text-sm font-bold uppercase tracking-widest text-white">
-            Insurance
+        <nav aria-label="Popular routes" className="md:col-span-3">
+          <h2 className="font-display text-sm font-bold uppercase tracking-widest !text-white">
+            Popular routes
           </h2>
           <ul className="mt-5 space-y-3 text-[0.9375rem]">
-            {products.map((p) => (
-              <li key={p.slug}>
+            {featured.map((r) => (
+              <li key={`${r.from}-${r.to}`}>
                 <Link
-                  href={`/insurance/${p.slug}`}
+                  href="/airlines#routes"
                   className="hover:text-white hover:underline underline-offset-4"
                 >
-                  {p.name}
+                  {airports[r.from].city} to {airports[r.to].city}
                 </Link>
               </li>
             ))}
-            <li>
-              <Link
-                href="/insurance"
-                className="font-semibold text-sun-300 hover:underline underline-offset-4"
-              >
-                All products
-              </Link>
-            </li>
           </ul>
         </nav>
 
         <nav aria-label="Company" className="md:col-span-4">
-          <h2 className="font-display text-sm font-bold uppercase tracking-widest text-white">
+          <h2 className="font-display text-sm font-bold uppercase tracking-widest !text-white">
             Company
           </h2>
           <ul className="mt-5 space-y-3 text-[0.9375rem]">
-            {mainNav
-              .filter((n) => n.href !== "/insurance")
-              .map((n) => (
-                <li key={n.href}>
-                  <Link
-                    href={n.href}
-                    className="hover:text-white hover:underline underline-offset-4"
-                  >
-                    {n.label}
-                  </Link>
-                </li>
-              ))}
+            {mainNav.map((n) => (
+              <li key={n.href}>
+                <Link
+                  href={n.href}
+                  className="hover:text-white hover:underline underline-offset-4"
+                >
+                  {n.label}
+                </Link>
+              </li>
+            ))}
           </ul>
           <div className="mt-8 space-y-1.5 text-sm">
             <p>
@@ -95,12 +84,12 @@ export function Footer() {
         <div className="container-page space-y-5 py-8 text-[0.8125rem] leading-relaxed">
           <p>
             <strong className="text-white">Important information.</strong>{" "}
-            {brand.name} provides general information about insurance for
-            educational purposes. Nothing on this website is an offer of
-            coverage, a quote, or legal, tax, or financial advice. Coverage,
-            eligibility, and pricing depend on the terms of the specific policy
-            and the insurer&rsquo;s underwriting, and product availability may
-            vary by state.
+            {brand.name} is an independent travel service. We are not
+            affiliated with, endorsed by, or acting as customer service for{" "}
+            {airline.name} or any other airline. Airline names belong to their
+            owners. Route and aircraft information is general reference, not a
+            live schedule or an offer of a fare. Prices, availability, fees and
+            conditions are confirmed at the time of booking.
           </p>
           <div className="flex flex-col gap-4 border-t border-white/10 pt-6 sm:flex-row sm:items-center sm:justify-between">
             <p>

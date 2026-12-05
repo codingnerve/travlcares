@@ -37,7 +37,7 @@ type Props = {
  * comes from config/site.ts.
  */
 export function CallButton({
-  label = "Call an Agent",
+  label = "Call Us",
   location,
   variant = "primary",
   size = "md",

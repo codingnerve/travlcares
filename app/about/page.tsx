@@ -9,26 +9,26 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata = pageMetadata({
   title: "About Travlcares",
   description:
-    "Travlcares helps people in the United States understand their insurance options and connect with an agent by phone. Learn how we approach it.",
+    "Travlcares is an independent travel service helping people in the United States plan flights and cab rides by phone.",
   path: "/about",
 });
 
 const principles = [
   {
     title: "Conversation first",
-    body: "Insurance questions are easier to answer in conversation than on a form. Our website exists to help you get to a real person.",
+    body: "Trips have moving parts. Our website exists to help you reach a real person who can talk them through.",
   },
   {
-    title: "Plain language",
-    body: "We aim to explain coverage in everyday terms, including what a policy might not cover.",
+    title: "Clear about who we are",
+    body: "We are an independent travel service. We are not an airline and we do not present ourselves as one.",
   },
   {
-    title: "No pressure to decide",
-    body: "Exploring your options is not a commitment. Take the time you need.",
+    title: "Prices before commitment",
+    body: "Ask for the total price, including any fees and conditions, before you agree to book.",
   },
   {
     title: "Honest about limits",
-    body: "General guidance is not a promise of coverage, approval, or savings. Your policy terms always control.",
+    body: "Schedules and availability change. Nothing is booked until it is confirmed.",
   },
 ];
 
@@ -41,11 +41,11 @@ export default function AboutPage() {
         <div className="container-page py-14 lg:py-20">
           <Breadcrumbs tone="dark" items={[{ label: "About Us", href: "/about" }]} />
           <h1 className="h-display mt-8 max-w-3xl !text-white !text-[clamp(2.25rem,1.5rem+3.4vw,3.75rem)]">
-            Helping you understand your options, one call at a time.
+            Helping you plan the journey, one call at a time.
           </h1>
           <p className="mt-6 max-w-2xl text-lg leading-relaxed text-navy-200">
-            {brand.name} is built around a simple idea: insurance decisions
-            go better when you can talk them through with a person.
+            {brand.name} is built around a simple idea: travel plans go
+            better when you can talk them through with a person.
           </p>
         </div>
       </section>
@@ -55,16 +55,15 @@ export default function AboutPage() {
           <div className="prose-copy text-lg lg:col-span-7">
             <h2>What we do</h2>
             <p>
-              {brand.name} is intended to help people in the United States
-              learn about insurance and connect with an agent by phone. This
-              website explains common types of coverage in plain language so
-              you can arrive at a conversation with better questions.
+              {brand.name} is an independent travel service that helps people
+              in the United States plan flights and cab rides by phone. This
+              website shows selected airline routes and ride options so you can
+              arrive at the call knowing what you want.
             </p>
             <p>
-              When you call, an agent can discuss your situation, explain how
-              different kinds of coverage generally work, and outline the
-              appropriate next steps. We do not issue policies through this
-              website, and nothing here is an offer of coverage.
+              We are not an airline and are not affiliated with JetBlue.
+              Nothing is booked through this website, and viewing a route does
+              not reserve a seat or a vehicle.
             </p>
             <h2>What we are still confirming</h2>
             <p>
@@ -75,8 +74,8 @@ export default function AboutPage() {
             <dl className="not-prose mt-2 divide-y divide-line border-y border-line text-base">
               {[
                 ["Legal business name", business.legalName],
-                ["Agency licensing", business.licensing],
-                ["States where licensed", business.licensedStates],
+                ["Seller of travel registration", business.licensing],
+                ["States where registered", business.licensedStates],
                 ["Office location", business.address],
                 ["Business hours", business.hours],
               ].map(([label, value]) => (
@@ -125,7 +124,7 @@ export default function AboutPage() {
                   <path d="M200 246v16c0 6-9 7-11 2" fill="none" stroke="#F4B942" strokeWidth="4" strokeLinecap="round" />
                 </svg>
                 <p className="relative max-w-[16rem] font-display text-2xl font-extrabold leading-tight text-navy-900">
-                  Real conversations about real coverage.
+                  Real conversations about real journeys.
                 </p>
               </div>
             )}
@@ -154,7 +153,7 @@ export default function AboutPage() {
 
       <FinalCta
         heading="Ready to talk?"
-        copy="Call Travlcares to ask your questions and explore your options with an agent."
+        copy="Call Travlcares to ask about flights and cab rides."
         location="about-final"
       />
     </>

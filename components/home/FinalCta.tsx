@@ -2,9 +2,9 @@ import { CallButton } from "@/components/ui/CallButton";
 import { phone } from "@/config/site";
 
 export function FinalCta({
-  heading = "Have questions about your coverage?",
-  copy = "Speak with Travlcares to discuss your insurance needs and explore your options.",
-  label = "Talk to an Agent",
+  heading = "Ready to plan your trip?",
+  copy = "Call Travlcares about flights and cab rides. Travlcares is an independent travel service, not an airline.",
+  label = "Call to Book",
   location = "final-cta",
 }: {
   heading?: string;

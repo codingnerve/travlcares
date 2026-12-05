@@ -3,13 +3,13 @@ import path from "node:path";
 import { ImageResponse } from "next/og";
 import { brand } from "@/config/site";
 
-export const alt = `${brand.name}: insurance guidance by phone`;
+export const alt = `${brand.name}: flights and airport cabs by phone`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
 export default function OpenGraphImage() {
   const logoData = fs.readFileSync(
-    path.join(process.cwd(), "public/images/logo-horizontal-dark.png"),
+    path.join(process.cwd(), "public/images/travlcares-wordmark-dark.png"),
   );
   const logoSrc = `data:image/png;base64,${logoData.toString("base64")}`;
 
@@ -39,10 +39,10 @@ export default function OpenGraphImage() {
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
           <div style={{ fontSize: 84, fontWeight: 800, lineHeight: 1.05 }}>
-            Protection for what matters most.
+            Flights and airport cabs, one call.
           </div>
           <div style={{ fontSize: 34, color: "#C3D3E2" }}>
-            Explore your insurance options, then call an agent.
+            Independent travel service. Explore routes, then call us.
           </div>
         </div>
       </div>

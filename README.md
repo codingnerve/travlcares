@@ -1,7 +1,8 @@
 # Travlcares.com
 
-A call-focused marketing and information website for a US insurance agency. The
-goal is simple: help visitors understand their options and **call an agent**.
+A call-focused website for an independent travel service: JetBlue route
+information and cab service. The goal is simple: help visitors plan and **call
+to book**. Travlcares is **not affiliated with JetBlue**.
 
 Built with Next.js (App Router), TypeScript, Tailwind CSS 4, and Lucide icons.
 There is deliberately **no** backend: no database, CRM, admin panel, email
@@ -31,41 +32,48 @@ environment. Until then, the site shows clearly marked placeholders.
    link, and the mobile call bar read from this one place. The placeholder is
    `(000) 000-0000`; a dev-only banner and a production build warning remind you
    while it is in use.
-2. **Insurance categories.** In `insuranceCategories`, set `confirmed: false`
-   for any product the business does not offer or is not licensed to discuss.
-   Unconfirmed categories disappear from navigation, the homepage, the footer,
-   and the sitemap, and their pages return 404. **All seven start enabled as
-   drafts so the site can be reviewed; confirm them before launch.**
-3. **Business details.** Fill `business` (legal name, licensing, licensed
-   states, address, hours, legal effective date). Yellow `[bracketed]`
-   placeholders on the site disappear as each value is supplied.
+2. **Airline relationship.** The site says Travlcares is independent of
+   JetBlue (`components/travel/AirlineNotice.tsx`, footer, FAQs, terms). Keep
+   those notices, do not add airline logos, and do not present the phone number
+   as airline customer service.
+3. **Routes and cabs.** Check `content/airline.ts` against the airline's
+   published schedule and update `ROUTES_REVIEWED`. Confirm the services,
+   vehicles and areas in `content/cabs.ts`.
+4. **Business details.** Fill `business` (legal name, seller of travel
+   registration, registered states, address, hours, legal effective date) and
+   the fee, cancellation and refund terms on `/terms`. Yellow `[bracketed]`
+   placeholders disappear as each value is supplied. Ask an attorney which
+   seller of travel and passenger transport rules apply.
 4. **Legal pages.** `/privacy`, `/terms`, and `/accessibility` are draft
    templates for a site without forms. They are not legal advice. Have an
    attorney review and complete them.
 5. **Site URL.** Set `NEXT_PUBLIC_SITE_URL` to the production domain.
-6. **Photography (optional).** The site ships with original vector artwork. To
-   use licensed photos, add them to `public/` and set `images.hero.src` /
-   `images.about.src` in `config/site.ts`.
+6. **Photography (optional).** The jet and cab artwork is original vector art.
+
+## Hidden insurance site
+
+The earlier insurance pages and content are still in the repository but are not
+linked, and `redirects` in `next.config.ts` sends `/insurance` and `/resources`
+URLs to the homepage.
 
 ## Where things live
 
 | Path | Purpose |
 | --- | --- |
-| `config/site.ts` | Phone, categories, business details, navigation, images |
-| `content/products.ts` | Original copy for each insurance product page |
-| `content/articles.ts` | Educational guides under `/resources` |
-| `content/faqs.ts` | General FAQs |
+| `config/site.ts` | Phone, business details, navigation, images |
+| `content/airline.ts` | Airports, routes, aircraft and cabins |
+| `content/cabs.ts` | Cab services, vehicles and airport rides |
+| `content/travel-faqs.ts` | Flight and cab FAQs |
 | `components/ui/CallButton.tsx` | The single click-to-call button |
-| `components/home/*` | Homepage sections |
-| `app/insurance/[slug]` | Product page template |
+| `components/travel/*` | Homepage sections, route finder and route map |
+| `app/airlines`, `app/cabs` | The two service pages |
 | `app/sitemap.ts`, `app/robots.ts` | Technical SEO |
 
 ## Content rules
 
 The copy is written to avoid unsupported claims. Keep it that way: no invented
-statistics, reviews, awards, licenses, carrier relationships, prices, or savings
-claims; no guarantees of coverage or approval; and general descriptions should
-always say that actual terms depend on the policy.
+statistics, reviews, awards, registrations, partnerships, fares, schedules or
+savings claims, and no guarantees of availability.
 
 ## Analytics
 

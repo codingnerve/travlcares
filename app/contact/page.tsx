@@ -4,22 +4,23 @@ import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { CallButton } from "@/components/ui/CallButton";
 import { Placeholder } from "@/components/ui/Placeholder";
 import { business, phone } from "@/config/site";
-import { generalFaqs } from "@/content/faqs";
+import { AirlineNotice } from "@/components/travel/AirlineNotice";
+import { travelFaqs } from "@/content/travel-faqs";
 import { FaqList } from "@/components/ui/FaqList";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
   title: "Contact Travlcares",
   description:
-    "Call Travlcares to speak with an insurance agent about your coverage questions and options.",
+    "Call Travlcares about flights and cab rides.",
   path: "/contact",
 });
 
 const prepare = [
-  "What you want to protect, such as a vehicle, home, trip, or business",
-  "Any current policy and its renewal date",
-  "Requirements from a lender, landlord, or contract, if any",
-  "The questions you would most like answered",
+  "Departure and arrival cities, or pickup and drop-off addresses",
+  "Travel dates and preferred times",
+  "Number of travelers and bags",
+  "Any seat, assistance or vehicle needs",
 ];
 
 export default function ContactPage() {
@@ -34,8 +35,8 @@ export default function ContactPage() {
                 The best way to reach us is by phone.
               </h1>
               <p className="mt-6 max-w-xl text-lg leading-relaxed text-navy-200">
-                Call to speak with an agent about your coverage questions. We
-                will listen, explain your options, and outline the next steps.
+                Call to ask about flights and cab rides. We will listen, talk
+                through your options, and outline the next steps.
               </p>
             </div>
             <div className="lg:col-span-5">
@@ -67,15 +68,13 @@ export default function ContactPage() {
             <h2 className="h-section">How we can help</h2>
             <div className="prose-copy mt-6 text-lg">
               <p>
-                An agent can talk through the types of coverage you are
-                considering, explain unfamiliar terms, and help you understand
-                what to ask before choosing a policy.
+                We can talk through routes, travel dates and cab options, and
+                help you work out what to check before you book.
               </p>
               <p>
-                Calling to ask questions is not an application, and coverage does not
-                begin because you called. Please avoid sharing sensitive
-                details, such as Social Security or payment card numbers, unless
-                you have confirmed how they will be handled.
+                Calling to ask questions does not make a booking. Please avoid
+                sharing sensitive details, such as passport or payment card
+                numbers, unless you have confirmed how they will be handled.
               </p>
             </div>
 
@@ -99,7 +98,7 @@ export default function ContactPage() {
             <div className="relative mb-6 overflow-hidden rounded-2xl shadow-card ring-1 ring-line">
               <Image
                 src="/images/contact.jpg"
-                alt="Travlcares customer care team ready to assist with your insurance questions"
+                alt="Two people shaking hands"
                 width={800}
                 height={450}
                 className="aspect-[16/9] w-full object-cover"
@@ -149,7 +148,8 @@ export default function ContactPage() {
         <div className="container-page">
           <h2 className="h-section max-w-xl">Before you call</h2>
           <div className="mt-10 max-w-4xl">
-            <FaqList faqs={generalFaqs.slice(0, 3)} />
+            <FaqList faqs={travelFaqs.slice(0, 3)} />
+            <AirlineNotice className="mt-8" />
           </div>
           <div className="mt-10">
             <CallButton location="contact-bottom" label="Call Travlcares" size="lg" showNumber />

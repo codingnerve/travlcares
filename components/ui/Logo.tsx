@@ -34,8 +34,8 @@ export function Logo({
       className={`inline-flex items-center ${className}`}
     >
       <Image
-        src={isDark ? "/images/logo-horizontal-dark.png" : "/images/logo-horizontal.png"}
-        alt={`${brand.name} - Insurance For What Matters`}
+        src={isDark ? "/images/travlcares-wordmark-dark.png" : "/images/travlcares-wordmark.png"}
+        alt={brand.name}
         width={220}
         height={62}
         priority

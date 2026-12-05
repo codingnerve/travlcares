@@ -24,7 +24,7 @@ export default function PrivacyPage() {
       <p>
         {brand.domain} is an information website. It has no contact form, quote
         form, or customer account, and it does not ask you to enter personal
-        information. We do not sell insurance policies through the website.
+        information. Nothing is booked or sold through the website.
       </p>
 
       <h2>Information collected automatically</h2>
@@ -52,7 +52,7 @@ export default function PrivacyPage() {
         <Placeholder>
           Describe how calls are handled: whether calls are recorded or
           monitored, how long information is kept, and who it is shared with
-          (for example, insurers).
+          (for example, airlines or cab operators).
         </Placeholder>
       </p>
 
