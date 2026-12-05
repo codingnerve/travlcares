@@ -1,6 +1,5 @@
 import { LegalPage } from "@/components/layout/LegalPage";
 import { PhoneLink } from "@/components/ui/CallButton";
-import { Placeholder } from "@/components/ui/Placeholder";
 import { brand, business } from "@/config/site";
 import { pageMetadata } from "@/lib/seo";
 
@@ -15,7 +14,7 @@ export default function PrivacyPage() {
     <LegalPage title="Privacy Policy" path="/privacy">
       <p>
         This policy explains how{" "}
-        {business.legalName ?? <Placeholder>Legal business name</Placeholder>}{" "}
+        {business.legalName ?? brand.name}{" "}
         (&ldquo;{brand.name},&rdquo; &ldquo;we&rdquo;) handles information in
         connection with {brand.domain}.
       </p>
@@ -34,12 +33,7 @@ export default function PrivacyPage() {
         pages requested, and the date and time of the request. This is used to
         operate, secure, and maintain the site.
       </p>
-      <p>
-        <Placeholder>
-          If analytics, advertising, or call-tracking tools are added, describe
-          them here, including what is collected and how to opt out.
-        </Placeholder>
-      </p>
+      <p>This website does not use analytics or advertising tools.</p>
 
       <h2>When you call us</h2>
       <p>
@@ -49,22 +43,17 @@ export default function PrivacyPage() {
         card details, unless we have told you how it will be handled.
       </p>
       <p>
-        <Placeholder>
-          Describe how calls are handled: whether calls are recorded or
-          monitored, how long information is kept, and who it is shared with
-          (for example, airlines or cab operators).
-        </Placeholder>
+        We use what you tell us to answer your questions. If you ask us to
+        arrange a flight or ride, the details needed for it may be shared with
+        the airline or cab operator. You can ask us during the call whether it
+        is recorded and how long your details are kept.
       </p>
 
       <h2>Your choices and rights</h2>
       <p>
         Depending on where you live, you may have rights regarding your
-        personal information, such as access, correction, or deletion.
-        <Placeholder>
-          {" "}
-          Describe how to make a request and applicable state-specific notices
-          (for example California) once confirmed with counsel.
-        </Placeholder>
+        personal information, such as access, correction, or deletion. To make
+        a request, call us at <PhoneLink location="privacy-rights" />.
       </p>
 
       <h2>Children</h2>

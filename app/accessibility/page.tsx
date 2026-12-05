@@ -1,6 +1,5 @@
 import { LegalPage } from "@/components/layout/LegalPage";
 import { PhoneLink } from "@/components/ui/CallButton";
-import { Placeholder } from "@/components/ui/Placeholder";
 import { brand } from "@/config/site";
 import { pageMetadata } from "@/lib/seo";
 
@@ -31,7 +30,6 @@ export default function AccessibilityPage() {
       <p>
         If you find a barrier on this site, please let us know by phone so we
         can address it.
-        <Placeholder> Add a conformance statement and a TTY/relay or email contact if provided </Placeholder>
       </p>
 
       <h2>Ongoing work</h2>

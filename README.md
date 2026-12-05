@@ -25,7 +25,7 @@ npm run start    # serve the production build
 ## Before launch checklist
 
 Everything the business must supply lives in **`config/site.ts`** or the
-environment. Until then, the site shows clearly marked placeholders.
+environment. Details that are not supplied yet are left off the site.
 
 1. **Phone number.** The site uses `(877) 694-3555`, set in `config/site.ts`.
    Every call button, link, and the mobile call bar read from this one place.
@@ -39,13 +39,13 @@ environment. Until then, the site shows clearly marked placeholders.
    published schedule and update `ROUTES_REVIEWED`. Confirm the services,
    vehicles and areas in `content/cabs.ts`.
 4. **Business details.** Fill `business` (legal name, seller of travel
-   registration, registered states, address, hours, legal effective date) and
-   the fee, cancellation and refund terms on `/terms`. Yellow `[bracketed]`
-   placeholders disappear as each value is supplied. Ask an attorney which
-   seller of travel and passenger transport rules apply.
-4. **Legal pages.** `/privacy`, `/terms`, and `/accessibility` are draft
-   templates for a site without forms. They are not legal advice. Have an
-   attorney review and complete them.
+   registration, registered states, address, hours, legal effective date). Ask
+   an attorney which seller of travel and passenger transport rules apply.
+4. **Legal pages.** `/privacy`, `/terms`, and `/accessibility` have **not been
+   reviewed by an attorney**. Still missing: specific fee, cancellation and
+   refund terms, limitation of liability, governing law, dispute terms,
+   state-specific privacy notices and call recording and retention practices.
+   Have an attorney review and complete them.
 5. **Site URL.** Set `NEXT_PUBLIC_SITE_URL` to the production domain.
 6. **Photography (optional).** The jet and cab artwork is original vector art.
 
