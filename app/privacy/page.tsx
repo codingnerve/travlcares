@@ -33,7 +33,13 @@ export default function PrivacyPage() {
         pages requested, and the date and time of the request. This is used to
         operate, secure, and maintain the site.
       </p>
-      <p>This website does not use analytics or advertising tools.</p>
+      <p>
+        This website uses Google Tag Manager, a Google service that loads
+        measurement and advertising tags. Google and the providers of those
+        tags may use cookies or similar technologies and receive information
+        such as your IP address, browser type, and the pages you visit. You can
+        block or delete cookies in your browser settings.
+      </p>
 
       <h2>When you call us</h2>
       <p>

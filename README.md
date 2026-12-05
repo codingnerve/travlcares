@@ -77,8 +77,10 @@ savings claims, and no guarantees of availability.
 ## Analytics
 
 Call buttons carry `data-cta="call"` and `data-cta-location="..."` attributes
-so click-to-call events can be tracked later without collecting personal data.
-No analytics are installed.
+so click-to-call events can be tracked without collecting personal data.
+Google Tag Manager (`GTM-PT7CKSFZ`) is loaded on every page from
+`components/analytics/GoogleTagManager.tsx`. If the tags set up in it change what
+is collected, update the privacy page to match.
 
 ## Deployment
 

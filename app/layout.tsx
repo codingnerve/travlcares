@@ -5,6 +5,7 @@ import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { StickyCallBar } from "@/components/layout/StickyCallBar";
 import { DevPhoneBanner } from "@/components/layout/DevPhoneBanner";
+import { GoogleTagManager } from "@/components/analytics/GoogleTagManager";
 import { SITE_URL, brand } from "@/config/site";
 
 const heading = Manrope({
@@ -54,6 +55,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <main id="main">{children}</main>
         <Footer />
         <StickyCallBar />
+        <GoogleTagManager />
       </body>
     </html>
   );
