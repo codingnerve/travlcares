@@ -55,3 +55,26 @@ export const cabFaqs: Faq[] = [
     a: "Ask for the full price before you confirm, including tolls, waiting time, extra stops, gratuity and any service fees.",
   },
 ];
+
+export const cruiseFaqs: Faq[] = [
+  {
+    q: "Is Travlcares a cruise line?",
+    a: "No. Travlcares is an independent travel service. We are not a cruise line and not any cruise line's customer service. You can also book or manage a cruise directly with the cruise line.",
+  },
+  {
+    q: "What does the cruise fare usually include?",
+    a: "It varies by line and fare. Ask when you call what is included, and what is extra, such as port fees, taxes, gratuities, drinks, Wi-Fi and shore excursions.",
+  },
+  {
+    q: "When should I fly in for my cruise?",
+    a: "Many travelers fly in the day before embarkation so a delayed flight does not mean a missed ship. Ask about flight timing and a pre-cruise hotel when you call.",
+  },
+  {
+    q: "Do I need a passport to cruise?",
+    a: "It depends on the itinerary and your citizenship. Check the cruise line's documentation rules and official government guidance before you travel.",
+  },
+  {
+    q: "What if I need to cancel?",
+    a: "Cancellation rules and deadlines are set by the cruise line and vary by fare. Ask for the cancellation terms and payment schedule before you confirm.",
+  },
+];

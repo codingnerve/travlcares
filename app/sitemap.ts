@@ -6,6 +6,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     { url: url("/"), changeFrequency: "monthly", priority: 1 },
     { url: url("/airlines"), changeFrequency: "monthly", priority: 0.9 },
+    { url: url("/cruises"), changeFrequency: "monthly", priority: 0.9 },
     { url: url("/cabs"), changeFrequency: "monthly", priority: 0.9 },
     { url: url("/about"), changeFrequency: "yearly", priority: 0.6 },
     { url: url("/contact"), changeFrequency: "yearly", priority: 0.7 },

@@ -166,6 +166,7 @@ export const mainNav: NavItem[] = [
       { label: "Cabins and seats", href: "/airlines#cabins" },
     ],
   },
+  { label: "Cruises", href: "/cruises" },
   { label: "Cab Service", href: "/cabs" },
   { label: "About Us", href: "/about" },
   { label: "Contact", href: "/contact" },
